@@ -1,0 +1,9 @@
+# File: /var/lib/spkg/world 0644 root:root
+# File: /var/db/spkg/world 0644 root:root
+
+sys-apps/busybox
+sys-kernel/linux-mod
+#app-crypt/losetup
+app-editors/nano
+#sys-libs/gpm
+net-vpn/miredo

@@ -1,0 +1,8 @@
+# File: /var/db/pkgs.db 0644 root:root
+
+sys-apps/busybox x32
+sys-kernel/linux-mod x32
+#app-crypt/losetup x32
+app-editors/nano x32
+#sys-libs/gpm x32
+# end file - the string to required for <read>

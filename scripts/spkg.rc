@@ -1,0 +1,35 @@
+#!/bin/sh
+# -------------------------------------------------------------------
+# File: /sbin/rc.d/49-spkg 0755 root:root
+# -------------------------------------------------------------------
+# Copyright (C) 2016-2026 Artjom Slepnjov, Shellgen
+# License GPLv3: GNU GPL version 3 only
+# This is free software: you are free to change and redistribute it.
+# There is NO WARRANTY, to the extent permitted by law.
+# http://www.gnu.org/licenses/gpl-3.0.html
+# -------------------------------------------------------------------
+# Date: 2026.03.22 16:00 UTC - last change
+# -------------------------------------------------------------------
+
+EXIT="exit"
+RUN="spkg"
+ERRO="\e[;31m +\e[0;36m ${RUN}\e[m: \e[0;34m${1}\e[m... \e[0;31merror\e[m\n"
+
+[ -n "${FUNCNAME-}" ] && EXIT="return"
+#trap 'trap - ERR; printf "${ERRO/... / ${LINENO}&}"; ${EXIT}' ERR
+
+[ x"${1}" = x'start' ] || ${EXIT}
+#[[ $ROOTDEV == zram0 || $ROOTDEV == tmpfs ]] || return 0
+#[[ -x /bin/ip || -x /sbin/sshd ]] && return
+for XABI in "_${ABI}" "_x86" "_64" ""; do
+  [ -s "/etc/lst.d/${RUN}${XABI}.lst" ] || continue
+  while IFS= read -r PKG; do
+    PKGS="${PKGS:+${PKGS} }${PKG%%#*}"
+  done < "/etc/lst.d/${RUN}${XABI}.lst"
+
+  #PKGS=$(IFS=` ` read -re -t 40 -p $'\e[;36mpkgdep --install \e[;33m -i ${XPKGS[@]} -a PKGS) &&
+  #printf \e[m || { PKGS=(${XPKGS[@]// /$IFS}); printf \e[m\n;}
+  #pkgdep --root=$ROOT_DIR --pkg=$PKG_DIR --multiabi=$ABI --deps --install ${PKGS:=${_PKGS[@]}} ||:
+  [ -n "${PKGS}" ] && ABI=${XABI} ${RUN}-dep ${PKGS} || continue
+done &&
+printf "\e[0;32m +\e[0;36m ${RUN}\e[m: \e[0;31m${1}\e[m... \e[0;33mok\e[m\n"
